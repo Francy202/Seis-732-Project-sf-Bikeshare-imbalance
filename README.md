@@ -1,4 +1,3 @@
-# seis-732-Assignment
 # San-Francisco-bikeshare-imbalance
 purpose: individual data -product project (P0-P4). 
 
