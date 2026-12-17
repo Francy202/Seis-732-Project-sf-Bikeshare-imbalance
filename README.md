@@ -74,7 +74,7 @@ Checking one number: I recounted the top station-hour from Raw without using my 
 Rerun: I ran the pipeline again with the same input. The Serving table gave the same result (same row count, totals, and fingerprint).
 Change test: In a test copy, I moved one trip one hour earlier and followed the change through Curated and Serving. Exactly one Curated row and two Serving rows changed. Then I put the value back and everything matched the original.
 
-Files: sql/05_serve.sql, sql/06_serving_check.sql, sql/07_change_test.sql with sql/03_curate_test.sql and sql/05_serve_test.sql. The results are in docs/p2-build.md.
+Files: sql/05_serve.sql, sql/06_serving_check.sql, sql/07_change_test.sql with sql/03_curate_test.sql and sql/05_serve_test.sql. The results are in docs/p3-serving.md.
 
 P4: The dashboard and access
 
@@ -89,13 +89,12 @@ Rider types: across all trips, 1,635,446 were Subscribers and 311,971 were Custo
 Why the station key matters: 62 of 311 station IDs have more than one name. Together they cover 1,221,911 trips, which is 62.7% of all trips. If I had used the ID alone, different stations would have been mixed together for those trips.
 The dashboard
 
-[DASHBOARD LINK: paste the link here]
+https://datastudio.google.com/reporting/c004787d-18d7-4f82-9544-b352dd9f39cd
 
 Page	Table it reads
 Where to send trucks (station ranking)	product_station_totals
 One station, hour by hour	station_imbalance_by_hour
-Demand by hour and rider type	product_trips_by_hour_rider
-Demand by month and weekday	product_trips_by_month_weekday
+Demand by hour, weekday and rider type: product_trips_by_hour_rider (hour and rider type) and product_trips_by_month_weekday (weekday)
 
 All tables are in project francy-seis-732, dataset san_francisco_bikeshare.
 
@@ -120,6 +119,7 @@ No passwords, keys, or credentials are in this repository.
 Limits
 The data is old, so the dashboard shows the past and not today.
 I only have about ten months of usable trips, so there is no full year.
+The dashboard charts demand by hour and by weekday. The monthly table (product_trips_by_month_weekday) is built and checked, but I did not chart months.
 The numbers count trips. They show where bikes moved, but not where someone wanted a bike and could not find one.
 I did not build separate station, date, and rider type tables. Those are columns inside fact_trip, and my model diagram shows what they would look like as separate tables.
 How to run it
@@ -132,7 +132,7 @@ The change test in sql/07_change_test.sql only uses tables that end in _test. Ru
 Repository layout
 README.md
 .gitignore
-docs/       p0-feasibility.md, p1-plan.md, p2-build.md, model.png, model.svg
+docs/       p0-feasibility.md, p1-plan.md, p2-build.md, p3-serving.md, model.png, model.svg
 evidence/   p0-feasibility-results.md
 sql/        00 to 08 (feasibility, source profile, ingest, curate, checks, serve, change test, product tables)
 ## Data and safety notes
