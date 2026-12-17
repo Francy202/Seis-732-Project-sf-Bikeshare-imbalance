@@ -107,13 +107,6 @@ Trace one result. The Caltrain number above comes from station_imbalance_by_hour
 
 Last updated and how to refresh. The source has no new trips after 2018-04-30, so it does not change. I loaded Raw on 2026-12-02. Each product table has a built_at column. To refresh, run 02_ingest.sql, 03_curate.sql, 05_serve.sql, and 08_product_tables.sql in that order. Each one replaces its table.
 
-Access I shared
-
-Account	Access	What I shared
-john.chandler@gmail.com	Owner	[fill in what you did]
-john@datainsightsllc.com	Analyst	[fill in what you did]
-john@cadenceanalytics.org	End user	[fill in what you did]
-
 No passwords, keys, or credentials are in this repository.
 
 Limits
